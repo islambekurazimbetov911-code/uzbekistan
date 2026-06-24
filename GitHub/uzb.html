@@ -1,0 +1,1442 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>O'zbekiston Respublikasi — Viloyatlar</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green: #1a6b3c;
+    --green-light: #2d9b5a;
+    --green-pale: #e8f5ee;
+    --gold: #c8a832;
+    --gold-pale: #fdf6e3;
+    --sky: #1565a8;
+    --bg: #f7f5f0;
+    --white: #ffffff;
+    --text: #1a1a1a;
+    --muted: #6b6b6b;
+    --border: #e0dbd2;
+    --radius: 14px;
+    --shadow: 0 2px 20px rgba(0,0,0,0.08);
+    --shadow-hover: 0 8px 40px rgba(0,0,0,0.15);
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* ====== HERO ====== */
+  .hero {
+    background: linear-gradient(135deg, #0f3d20 0%, #1a6b3c 50%, #0d4f6e 100%);
+    color: white;
+    padding: 0;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .hero-pattern {
+    position: absolute; inset:0;
+    background-image: repeating-linear-gradient(
+      45deg,
+      rgba(255,255,255,0.03) 0px,
+      rgba(255,255,255,0.03) 1px,
+      transparent 1px,
+      transparent 30px
+    );
+  }
+
+  .hero-inner {
+    position: relative;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 70px 40px 60px;
+    display: flex;
+    align-items: center;
+    gap: 60px;
+  }
+
+  .hero-text { flex: 1; }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(200,168,50,0.25);
+    border: 1px solid rgba(200,168,50,0.5);
+    border-radius: 100px;
+    padding: 6px 16px;
+    font-size: 13px;
+    letter-spacing: 0.05em;
+    color: #f5d97a;
+    margin-bottom: 20px;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 5vw, 3.8rem);
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 16px;
+  }
+
+  .hero h1 span { color: #f5d97a; }
+
+  .hero-desc {
+    font-size: 16px;
+    color: rgba(255,255,255,0.75);
+    line-height: 1.7;
+    max-width: 480px;
+    margin-bottom: 30px;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 32px;
+    flex-wrap: wrap;
+  }
+
+  .hero-stat .val {
+    font-size: 28px;
+    font-weight: 700;
+    color: #f5d97a;
+  }
+
+  .hero-stat .lbl {
+    font-size: 12px;
+    color: rgba(255,255,255,0.6);
+    margin-top: 2px;
+  }
+
+  /* Flag SVG area */
+  .hero-flag {
+    flex-shrink: 0;
+  }
+
+  .flag-svg {
+    width: 220px;
+    height: 110px;
+    border-radius: 8px;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.4);
+    overflow: hidden;
+    display: block;
+  }
+
+  /* ====== NAV TABS ====== */
+  .nav-tabs {
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  }
+
+  .nav-tabs-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 40px;
+    display: flex;
+    gap: 0;
+  }
+
+  .tab-btn {
+    padding: 16px 24px;
+    background: none;
+    border: none;
+    border-bottom: 3px solid transparent;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+
+  .tab-btn:hover { color: var(--green); }
+  .tab-btn.active { color: var(--green); border-bottom-color: var(--green); }
+
+  /* ====== MAIN CONTENT ====== */
+  .main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 40px;
+  }
+
+  /* ====== MAP VIEW ====== */
+  #view-map { display: block; }
+  #view-list { display: none; }
+  #view-detail { display: none; }
+
+  /* MAP SVG */
+  .map-wrapper {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 30px;
+    box-shadow: var(--shadow);
+    margin-bottom: 30px;
+  }
+
+  .map-title {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 20px;
+    color: var(--text);
+  }
+
+  .map-title span {
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--muted);
+    margin-left: 8px;
+  }
+
+  #uzb-map {
+    width: 100%;
+    height: auto;
+    cursor: pointer;
+  }
+
+  .region-path {
+    stroke: white;
+    stroke-width: 1.5;
+    transition: all 0.2s;
+    fill: #2d9b5a;
+  }
+
+  .region-path:hover, .region-path.selected {
+    fill: #c8a832;
+    stroke: #8a7020;
+    stroke-width: 2;
+  }
+
+  .map-legend {
+    display: flex;
+    gap: 20px;
+    margin-top: 16px;
+    flex-wrap: wrap;
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .legend-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 3px;
+  }
+
+  /* Map info panel */
+  .map-info {
+    background: var(--green-pale);
+    border: 1px solid #b8dfc9;
+    border-radius: var(--radius);
+    padding: 20px 24px;
+    margin-top: 16px;
+    display: none;
+  }
+
+  .map-info.visible { display: block; }
+
+  .map-info h3 {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--green);
+    margin-bottom: 12px;
+  }
+
+  .info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 12px;
+  }
+
+  .info-chip {
+    background: white;
+    border-radius: 10px;
+    padding: 10px 14px;
+  }
+
+  .info-chip .label { font-size: 11px; color: var(--muted); margin-bottom: 4px; }
+  .info-chip .value { font-size: 16px; font-weight: 600; color: var(--text); }
+
+  .info-actions {
+    margin-top: 14px;
+    display: flex;
+    gap: 10px;
+  }
+
+  .btn-primary {
+    background: var(--green);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 9px 18px;
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+
+  .btn-primary:hover { background: var(--green-light); }
+
+  /* ====== CARDS GRID ====== */
+  .section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-weight: 700;
+  }
+
+  .regions-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+  }
+
+  .region-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    cursor: pointer;
+    transition: all 0.25s;
+    border: 2px solid transparent;
+  }
+
+  .region-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-hover);
+    border-color: var(--green-light);
+  }
+
+  .card-img {
+    width: 100%;
+    height: 170px;
+    object-fit: cover;
+    background: var(--green-pale);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 48px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .card-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .card-img-fallback {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 60px;
+    background: var(--green-pale);
+  }
+
+  .card-body { padding: 18px 20px 16px; }
+
+  .card-name {
+    font-size: 17px;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+
+  .card-center {
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .card-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .card-stat {
+    background: var(--bg);
+    border-radius: 8px;
+    padding: 8px 10px;
+  }
+
+  .card-stat .s-label { font-size: 10px; color: var(--muted); margin-bottom: 2px; }
+  .card-stat .s-val { font-size: 14px; font-weight: 600; }
+
+  .card-tag {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 100px;
+    font-size: 11px;
+    font-weight: 500;
+    background: var(--green-pale);
+    color: var(--green);
+    margin-bottom: 10px;
+  }
+
+  /* ====== DETAIL VIEW ====== */
+  .detail-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: none;
+    border: none;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    color: var(--green);
+    cursor: pointer;
+    padding: 0;
+    margin-bottom: 24px;
+    font-weight: 500;
+  }
+
+  .detail-back:hover { text-decoration: underline; }
+
+  .detail-hero {
+    background: var(--white);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    margin-bottom: 24px;
+  }
+
+  .detail-banner {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+    background: var(--green-pale);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 80px;
+    overflow: hidden;
+  }
+
+  .detail-banner img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .detail-body { padding: 28px 32px; }
+
+  .detail-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+
+  .detail-center-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+  }
+
+  .detail-badge {
+    background: var(--green-pale);
+    color: var(--green);
+    border-radius: 100px;
+    padding: 4px 14px;
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  .detail-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 14px;
+    margin-bottom: 28px;
+  }
+
+  .detail-stat-card {
+    background: var(--bg);
+    border-radius: 12px;
+    padding: 16px 18px;
+    border: 1px solid var(--border);
+  }
+
+  .detail-stat-card .ds-icon {
+    font-size: 22px;
+    margin-bottom: 8px;
+  }
+
+  .detail-stat-card .ds-label {
+    font-size: 11px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 4px;
+  }
+
+  .detail-stat-card .ds-value {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .detail-stat-card .ds-unit {
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--muted);
+    margin-left: 2px;
+  }
+
+  .detail-desc {
+    font-size: 15px;
+    line-height: 1.8;
+    color: #3a3a3a;
+  }
+
+  .detail-desc h4 {
+    font-size: 16px;
+    font-weight: 600;
+    margin: 20px 0 8px;
+    color: var(--green);
+  }
+
+  /* photo gallery */
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-top: 20px;
+  }
+
+  .gallery-img {
+    aspect-ratio: 4/3;
+    object-fit: cover;
+    border-radius: 10px;
+    width: 100%;
+    background: var(--green-pale);
+    font-size: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .gallery-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* search */
+  .search-bar {
+    position: relative;
+    width: 100%;
+    max-width: 360px;
+  }
+
+  .search-bar input {
+    width: 100%;
+    padding: 10px 16px 10px 40px;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    background: white;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .search-bar input:focus { border-color: var(--green-light); }
+
+  .search-icon {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--muted);
+    font-size: 16px;
+  }
+
+  /* ====== FOOTER ====== */
+  footer {
+    background: #0f3d20;
+    color: rgba(255,255,255,0.7);
+    text-align: center;
+    padding: 30px;
+    font-size: 13px;
+    margin-top: 60px;
+  }
+
+  footer strong { color: #f5d97a; }
+
+  /* Tooltip */
+  .map-tooltip {
+    position: fixed;
+    background: rgba(15,61,32,0.95);
+    color: white;
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    pointer-events: none;
+    z-index: 999;
+    display: none;
+    white-space: nowrap;
+    backdrop-filter: blur(4px);
+  }
+
+  /* ====== RESPONSIVE ====== */
+  @media (max-width: 768px) {
+    .hero-inner { flex-direction: column; gap: 30px; padding: 40px 20px; }
+    .hero-flag { order: -1; }
+    .flag-svg { width: 160px; height: 80px; }
+    .main { padding: 24px 16px; }
+    .nav-tabs-inner { padding: 0 16px; overflow-x: auto; }
+    .regions-grid { grid-template-columns: 1fr; }
+    .gallery-grid { grid-template-columns: 1fr 1fr; }
+    .detail-body { padding: 20px; }
+    .hero-stats { gap: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-pattern"></div>
+  <div class="hero-inner">
+    <div class="hero-text">
+      <div class="hero-badge">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+        Markaziy Osiyo
+      </div>
+      <h1>O'zbekiston<br><span>Respublikasi</span></h1>
+      <p class="hero-desc">O'rta Osiyo yuragidagi qadimiy va zamonaviy davlat — 14 ta viloyat va Qoraqalpog'iston Respublikasi bilan.</p>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="val">37 mln+</div>
+          <div class="lbl">Aholi soni</div>
+        </div>
+        <div class="hero-stat">
+          <div class="val">448 978</div>
+          <div class="lbl">km² yer maydoni</div>
+        </div>
+        <div class="hero-stat">
+          <div class="val">15</div>
+          <div class="lbl">Hududiy birlik</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-flag">
+      <!-- O'zbekiston bayrog'i -->
+      <svg class="flag-svg" viewBox="0 0 220 110" xmlns="http://www.w3.org/2000/svg">
+        <rect width="220" height="36" fill="#1EB4E5"/>
+        <rect y="37" width="220" height="3" fill="white"/>
+        <rect y="40" width="220" height="3" fill="#CE1126"/>
+        <rect y="43" width="220" height="3" fill="white"/>
+        <rect y="46" width="220" height="28" fill="white"/>
+        <rect y="74" width="220" height="3" fill="white"/>
+        <rect y="77" width="220" height="3" fill="#CE1126"/>
+        <rect y="80" width="220" height="3" fill="white"/>
+        <rect y="83" width="220" height="27" fill="#1EB4E5"/>
+        <!-- Yarim oy -->
+        <circle cx="28" cy="18" r="10" fill="white"/>
+        <circle cx="32" cy="18" r="8" fill="#1EB4E5"/>
+        <!-- 12 yulduz -->
+        <g fill="white" font-size="5">
+          <text x="44" y="10">★</text><text x="52" y="10">★</text><text x="60" y="10">★</text>
+          <text x="68" y="10">★</text><text x="76" y="10">★</text><text x="84" y="10">★</text>
+          <text x="92" y="10">★</text><text x="100" y="10">★</text><text x="108" y="10">★</text>
+          <text x="116" y="10">★</text><text x="124" y="10">★</text><text x="132" y="10">★</text>
+          <text x="44" y="26">★</text><text x="52" y="26">★</text><text x="60" y="26">★</text>
+          <text x="68" y="26">★</text><text x="76" y="26">★</text><text x="84" y="26">★</text>
+          <text x="92" y="26">★</text><text x="100" y="26">★</text><text x="108" y="26">★</text>
+          <text x="116" y="26">★</text><text x="124" y="26">★</text><text x="132" y="26">★</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+</div>
+
+<!-- NAV TABS -->
+<nav class="nav-tabs">
+  <div class="nav-tabs-inner">
+    <button class="tab-btn active" onclick="switchTab('map')">🗺️ Xarita</button>
+    <button class="tab-btn" onclick="switchTab('list')">📋 Barcha viloyatlar</button>
+  </div>
+</nav>
+
+<!-- MAP TOOLTIP -->
+<div class="map-tooltip" id="tooltip"></div>
+
+<!-- MAIN -->
+<div class="main">
+
+  <!-- MAP VIEW -->
+  <div id="view-map">
+    <div class="map-wrapper">
+      <div class="map-title">Interaktiv xarita <span>— viloyatni bosing</span></div>
+
+      <!-- Simplified Uzbekistan SVG Map -->
+      <svg id="uzb-map" viewBox="0 0 900 600" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <filter id="shadow"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-opacity="0.15"/></filter>
+        </defs>
+
+        <!-- Qoraqalpog'iston -->
+        <path class="region-path" id="map-karakalpakstan" 
+          d="M 30,50 L 200,30 L 280,60 L 310,120 L 290,200 L 250,260 L 200,300 L 150,320 L 80,310 L 40,270 L 20,200 L 10,120 Z"
+          onclick="selectRegion('karakalpakstan')"
+          onmouseenter="showTooltip(event,'Qoraqalpog\'iston')"
+          onmouseleave="hideTooltip()"/>
+        <text x="140" y="180" text-anchor="middle" font-size="12" fill="white" font-weight="500" pointer-events="none">Qoraqalpog'iston</text>
+
+        <!-- Xorazm -->
+        <path class="region-path" id="map-khorezm"
+          d="M 200,300 L 250,260 L 290,200 L 330,220 L 340,280 L 310,330 L 260,360 L 210,350 Z"
+          onclick="selectRegion('khorezm')"
+          onmouseenter="showTooltip(event,'Xorazm viloyati')"
+          onmouseleave="hideTooltip()"/>
+        <text x="265" y="300" text-anchor="middle" font-size="11" fill="white" font-weight="500" pointer-events="none">Xorazm</text>
+
+        <!-- Buxoro -->
+        <path class="region-path" id="map-bukhara"
+          d="M 200,300 L 260,360 L 310,330 L 370,340 L 420,380 L 430,450 L 380,490 L 300,500 L 220,480 L 160,430 L 150,360 L 160,320 L 180,305 Z"
+          onclick="selectRegion('bukhara')"
+          onmouseenter="showTooltip(event,'Buxoro viloyati')"
+          onmouseleave="hideTooltip()"/>
+        <text x="290" y="430" text-anchor="middle" font-size="12" fill="white" font-weight="500" pointer-events="none">Buxoro</text>
+
+        <!-- Navoiy -->
+        <path class="region-path" id="map-navoi"
+          d="M 290,200 L 310,120 L 360,100 L 440,110 L 500,140 L 520,200 L 510,270 L 470,310 L 430,330 L 380,340 L 340,330 L 330,280 Z"
+          onclick="selectRegion('navoi')"
+          onmouseenter="showTooltip(event,'Navoiy viloyati')"
+          onmouseleave="hideTooltip()"/>
+        <text x="405" y="230" text-anchor="middle" font-size="12" fill="white" font-weight="500" pointer-events="none">Navoiy</text>
+
+        <!-- Samarqand -->
+        <path class="region-path" id="map-samarkand"
+          d="M 470,310 L 510,270 L 560,290 L 590,330 L 580,390 L 540,420 L 490,410 L 450,390 L 430,350 L 450,320 Z"
+          onclick="selectRegion('samarkand')"
+          onmouseenter="showTooltip(event,'Samarqand viloyati')"
+          onmouseleave="hideTooltip()"/>
+        <text x="510" y="365" text-anchor="middle" font-size="12" fill="white" font-weight="500" pointer-events="none">Samarqand</text>
+
+        <!-- Qashqadaryo -->
+        <path class="region-path" id="map-kashkadarya"
+          d="M 430,350 L 490,410 L 540,420 L 570,460 L 550,510 L 500,540 L 430,540 L 380,510 L 360,460 L 380,420 L 410,395 Z"
+          onclick="selectRegion('kashkadarya')"
+          onmouseenter="showTooltip(event,'Qashqadaryo viloyati')"
+          onmouseleave="hideTooltip()"/>
+        <text x="470" y="478" text-anchor="middle" font-size="12" fill="white" font-weight="500" pointer-events="none">Qashqadaryo</text>
+
+        <!-- Surxondaryo -->
+        <path class="region-path" id="map-surkhandarya"
+          d="M 540,420 L 580,390 L 630,410 L 650,460 L 640,510 L 590,540 L 550,540 L 510,520 L 500,480 Z"
+          onclick="selectRegion('surkhandarya')"
+          onmouseenter="showTooltip(event,'Surxondaryo viloyati')"
+          onmouseleave="hideTooltip()"/>
+        <text x="575" y="475" text-anchor="middle" font-size="11" fill="white" font-weight="500" pointer-events="none">Surxondaryo</text>
+
+        <!-- Jizzax -->
+        <path class="region-path" id="map-jizzakh"
+          d="M 510,200 L 560,200 L 600,220 L 620,260 L 610,300 L 590,330 L 560,290 L 510,270 Z"
+          onclick="selectRegion('jizzakh')"
+          onmouseenter="showTooltip(event,'Jizzax viloyati')"
+          onmouseleave="hideTooltip()"/>
+        <text x="567" y="262" text-anchor="middle" font-size="11" fill="white" font-weight="500" pointer-events="none">Jizzax</text>
+
+        <!-- Sirdaryo -->
+        <path class="region-path" id="map-syrdarya"
+          d="M 560,200 L 610,170 L 660,180 L 680,210 L 660,250 L 630,270 L 610,300 L 600,220 Z"
+          onclick="selectRegion('syrdarya')"
+          onmouseenter="showTooltip(event,'Sirdaryo viloyati')"
+          onmouseleave="hideTooltip()"/>
+        <text x="622" y="230" text-anchor="middle" font-size="11" fill="white" font-weight="500" pointer-events="none">Sirdaryo</text>
+
+        <!-- Toshkent viloyati -->
+        <path class="region-path" id="map-tashkent-region"
+          d="M 500,140 L 560,140 L 620,130 L 680,150 L 700,180 L 680,210 L 660,180 L 610,170 L 560,200 L 510,200 L 520,200 L 500,140 Z"
+          onclick="selectRegion('tashkent-region')"
+          onmouseenter="showTooltip(event,'Toshkent viloyati')"
+          onmouseleave="hideTooltip()"/>
+        <text x="600" y="170" text-anchor="middle" font-size="10" fill="white" font-weight="500" pointer-events="none">Toshkent vil.</text>
+
+        <!-- Toshkent shahri -->
+        <circle class="region-path" id="map-tashkent-city" cx="648" cy="158" r="18"
+          onclick="selectRegion('tashkent-city')"
+          onmouseenter="showTooltip(event,'Toshkent shahri')"
+          onmouseleave="hideTooltip()"
+          style="fill:#c8a832; stroke: #8a7020;"/>
+        <text x="648" y="162" text-anchor="middle" font-size="9" fill="white" font-weight="700" pointer-events="none">Toshkent</text>
+
+        <!-- Farg'ona -->
+        <path class="region-path" id="map-fergana"
+          d="M 680,150 L 750,130 L 800,140 L 830,170 L 820,210 L 780,230 L 740,240 L 700,230 L 680,210 L 700,180 Z"
+          onclick="selectRegion('fergana')"
+          onmouseenter="showTooltip(event,'Farg\'ona viloyati')"
+          onmouseleave="hideTooltip()"/>
+        <text x="755" y="190" text-anchor="middle" font-size="12" fill="white" font-weight="500" pointer-events="none">Farg'ona</text>
+
+        <!-- Andijon -->
+        <path class="region-path" id="map-andijan"
+          d="M 800,140 L 860,130 L 890,150 L 880,190 L 850,210 L 820,210 L 830,170 Z"
+          onclick="selectRegion('andijan')"
+          onmouseenter="showTooltip(event,'Andijon viloyati')"
+          onmouseleave="hideTooltip()"/>
+        <text x="848" y="177" text-anchor="middle" font-size="11" fill="white" font-weight="500" pointer-events="none">Andijon</text>
+
+        <!-- Namangan -->
+        <path class="region-path" id="map-namangan"
+          d="M 700,130 L 750,130 L 800,140 L 830,170 L 820,210 L 780,230 L 740,240 L 720,220 L 720,190 L 700,180 L 680,150 Z"
+          onclick="selectRegion('namangan')"
+          onmouseenter="showTooltip(event,'Namangan viloyati')"
+          onmouseleave="hideTooltip()"/>
+        <text x="762" y="150" text-anchor="middle" font-size="11" fill="white" font-weight="500" pointer-events="none">Namangan</text>
+
+        <!-- Compass -->
+        <g transform="translate(850,520)">
+          <circle r="25" fill="rgba(255,255,255,0.9)" stroke="#ccc" stroke-width="1"/>
+          <text y="-10" text-anchor="middle" font-size="10" fill="#333" font-weight="600">N</text>
+          <text y="16" text-anchor="middle" font-size="10" fill="#666">S</text>
+          <text x="12" y="4" font-size="10" fill="#666">E</text>
+          <text x="-15" y="4" font-size="10" fill="#666">W</text>
+          <line y1="-15" y2="-2" stroke="#e74c3c" stroke-width="2.5" stroke-linecap="round"/>
+          <line y1="15" y2="2" stroke="#888" stroke-width="2.5" stroke-linecap="round"/>
+        </g>
+      </svg>
+
+      <!-- Map Legend -->
+      <div class="map-legend">
+        <div class="legend-item">
+          <div class="legend-dot" style="background:#2d9b5a;"></div>
+          Viloyatlar
+        </div>
+        <div class="legend-item">
+          <div class="legend-dot" style="background:#c8a832;"></div>
+          Toshkent shahri (poytaxt)
+        </div>
+        <div class="legend-item">
+          <div class="legend-dot" style="background:#c8a832; opacity:0.6;"></div>
+          Tanlangan hudud
+        </div>
+      </div>
+
+      <!-- Map Info Panel -->
+      <div class="map-info" id="map-info-panel">
+        <h3 id="mi-name">—</h3>
+        <div class="info-grid">
+          <div class="info-chip"><div class="label">👥 Aholi</div><div class="value" id="mi-pop">—</div></div>
+          <div class="info-chip"><div class="label">📐 Maydon</div><div class="value" id="mi-area">—</div></div>
+          <div class="info-chip"><div class="label">🏙️ Markaz</div><div class="value" id="mi-center">—</div></div>
+          <div class="info-chip"><div class="label">📍 Joylashuv</div><div class="value" id="mi-loc">—</div></div>
+        </div>
+        <div class="info-actions">
+          <button class="btn-primary" id="mi-detail-btn">Batafsil ko'rish →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LIST VIEW -->
+  <div id="view-list">
+    <div class="section-header">
+      <div class="section-title">Barcha hududlar</div>
+      <div class="search-bar">
+        <span class="search-icon">🔍</span>
+        <input type="text" placeholder="Viloyat qidiring..." id="search-input" oninput="filterCards()">
+      </div>
+    </div>
+    <div class="regions-grid" id="cards-grid">
+      <!-- Cards injected by JS -->
+    </div>
+  </div>
+
+  <!-- DETAIL VIEW -->
+  <div id="view-detail">
+    <button class="detail-back" onclick="goBack()">← Orqaga</button>
+    <div class="detail-hero">
+      <div class="detail-banner" id="d-banner"></div>
+      <div class="detail-body">
+        <div class="detail-name" id="d-name">—</div>
+        <div class="detail-center-row">
+          <span class="detail-badge" id="d-center">—</span>
+          <span class="detail-badge" id="d-loc" style="background:var(--gold-pale);color:#7a6010;">—</span>
+        </div>
+        <div class="detail-stats-grid" id="d-stats"></div>
+        <div class="detail-desc" id="d-desc"></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <strong>O'zbekiston Respublikasi</strong> — Barcha viloyatlar haqida ma'lumot &nbsp;|&nbsp; 2024 yil ma'lumotlari asosida tuzilgan
+</footer>
+
+<script>
+const REGIONS = {
+  karakalpakstan: {
+    name: "Qoraqalpog'iston Respublikasi",
+    center: "Nukus",
+    area: "166 590 km²",
+    population: "2 000 000+",
+    location: "G'arbiy O'zbekiston",
+    emoji: "🌊",
+    color: "#0d7a6e",
+    coords: "37°52′ SH, 59°25′ KD",
+    desc: `Qoraqalpog'iston Respublikasi — O'zbekiston tarkibidagi muxtor respublika bo'lib, O'zbekistonning g'arbiy qismida joylashgan. Bu hudud yuzasi jihatidan mamlakatning eng katta hududiy birligidir.
+    
+    <h4>🌊 Orol dengizi</h4>
+    Tarixan Orol dengiziga tutash bo'lgan Qoraqalpog'iston ekologik jihatdan og'ir muammolarga duch kelmoqda — Orol dengizining qurib qolishi bu hududga katta ta'sir ko'rsatgan.
+    
+    <h4>🏛️ Madaniyat va tarix</h4>
+    Nukus shahridagi Igor Savitskiy nomidagi Davlat san'at muzeyi dunyo miqyosida mashhur bo'lib, sovet davri avangard san'atining noyob to'plamini saqlaydi. Qoraqal'pog'istonning o'z tili, madaniyati va an'analari mavjud.
+    
+    <h4>🏜️ Tabiat</h4>
+    Qizilqum cho'li va Ustyurt platosi bu hududning asosiy tabiiy landshaftlarini tashkil etadi. Amudaryo daryosi respublika hududidan oqib o'tadi.`,
+    images: ["🏙️","🌊","🏜️"],
+    details: [
+      {icon:"👥", label:"Aholi", value:"~2 mln", unit:"nafar"},
+      {icon:"📐", label:"Maydon", value:"166 590", unit:"km²"},
+      {icon:"🏙️", label:"Poytaxt", value:"Nukus", unit:""},
+      {icon:"🌡️", label:"Iqlim", value:"Kontinental", unit:""},
+      {icon:"📍", label:"Joylashuv", value:"G'arbiy", unit:""},
+      {icon:"🗓️", label:"Maqom", value:"Muxtor respublika", unit:""},
+    ]
+  },
+  khorezm: {
+    name: "Xorazm viloyati",
+    center: "Urganch",
+    area: "6 300 km²",
+    population: "1 900 000+",
+    location: "G'arbiy O'zbekiston",
+    emoji: "🕌",
+    color: "#8B4513",
+    coords: "41°33′ SH, 60°38′ KD",
+    desc: `Xorazm viloyati — O'zbekistonning qadimiy madaniyat markazlaridan biri. Amudaryo quyi oqimida joylashgan bu viloyat milloddan avvalgi asrlardan beri sivilizatsiya markazi bo'lib kelgan.
+
+    <h4>🕌 Xiva — UNESCO merosi</h4>
+    Xiva shahri UNESCO Jahon merosi ro'yxatiga kiritilgan. Ichan-qal'a — Xivaning ichki qal'asi bo'lib, ko'plab ko'hna masjid, madrasa va minoralarni o'z ichiga oladi. Bu qadimiy shahar O'zbekistonning eng go'zal tarixiy joyllaridan biridir.
+
+    <h4>🌾 Qishloq xo'jaligi</h4>
+    Amudaryo irrigatsiya sistemasi tufayli Xorazm qishloq xo'jaligi uchun qulay zona hisoblanadi. Paxta, bug'doy va poliz ekinlari yetishtiriladi.`,
+    images: ["🕌","🏛️","🌾"],
+    details: [
+      {icon:"👥", label:"Aholi", value:"~1.9 mln", unit:"nafar"},
+      {icon:"📐", label:"Maydon", value:"6 300", unit:"km²"},
+      {icon:"🏙️", label:"Markaz", value:"Urganch", unit:""},
+      {icon:"🌡️", label:"Iqlim", value:"Keskin kontinental", unit:""},
+      {icon:"📍", label:"Joylashuv", value:"G'arbiy", unit:""},
+      {icon:"🗓️", label:"Tashkil", value:"1938 yil", unit:""},
+    ]
+  },
+  bukhara: {
+    name: "Buxoro viloyati",
+    center: "Buxoro",
+    area: "39 400 km²",
+    population: "2 000 000+",
+    location: "Markaziy-G'arbiy O'zbekiston",
+    emoji: "🕍",
+    color: "#8B4513",
+    coords: "39°46′ SH, 64°25′ KD",
+    desc: `Buxoro viloyati — O'zbekistonning tarixiy va ma'naviy markazi. Buxoro shahri minglab yillik tarixi bilan Markaziy Osiyoning eng ko'hna shaharlaridan biridir.
+
+    <h4>🏛️ Buxoro — Muqaddas shahar</h4>
+    Buxoro "muqaddas shaharlar" qatoriga kiradi. Iso ibn Maryam masjidi, Lyabi-Hovuz ansambli, Qalyon minorasi va Samoniylar maqbarasi bu shahardagi ulug'vor yodgorliklardir. Buxoro UNESCO Jahon merosi ro'yxatida.
+
+    <h4>📚 Ilm markazi</h4>
+    Ibn Sino (Avitsenna), Al-Buxoriy kabi buyuk olimlar Buxorodan chiqqan. Qadimda "Donishmandlar shahri" deb atalgan.
+
+    <h4>🏜️ Qizilqum cho'li</h4>
+    Viloyatning katta qismi Qizilqum cho'lini tashkil etadi. Gaz va neft konlari viloyat iqtisodiyotida muhim rol o'ynaydi.`,
+    images: ["🕍","🏛️","🌅"],
+    details: [
+      {icon:"👥", label:"Aholi", value:"~2 mln", unit:"nafar"},
+      {icon:"📐", label:"Maydon", value:"39 400", unit:"km²"},
+      {icon:"🏙️", label:"Markaz", value:"Buxoro", unit:""},
+      {icon:"🌡️", label:"Iqlim", value:"Quruq kontinental", unit:""},
+      {icon:"📍", label:"Joylashuv", value:"Markaziy-G'arbiy", unit:""},
+      {icon:"🗓️", label:"Tashkil", value:"1938 yil", unit:""},
+    ]
+  },
+  navoi: {
+    name: "Navoiy viloyati",
+    center: "Navoiy",
+    area: "110 800 km²",
+    population: "1 100 000+",
+    location: "Markaziy O'zbekiston",
+    emoji: "⛏️",
+    color: "#2c7a4b",
+    coords: "40°06′ SH, 65°22′ KD",
+    desc: `Navoiy viloyati — yuzasi bo'yicha O'zbekistondagi eng yirik viloyat. Qizilqum cho'li bu viloyatning asosiy qismini tashkil etadi.
+
+    <h4>💛 Oltin konlari</h4>
+    Navoiy viloyatida dunyodagi eng yirik oltin konlaridan biri — Muruntov kon majmuasi joylashgan. O'zbekiston dunyodagi eng yirik oltin eksportyorlaridan biri bo'lib, asosiy qazib olish Navoiy viloyatida amalga oshiriladi.
+
+    <h4>🏭 Sanoat markazi</h4>
+    Navoiy shahrida O'zbekistonning yirik kimyo sanoati korxonalari joylashgan. Navoiy erkin iqtisodiy zonasi xalqaro investorlarni jalb etmoqda.
+
+    <h4>📜 Tarix</h4>
+    Viloyat o'zbek shoiri va mutafakkiri Alisher Navoiy sharafiga nomlangan. Markaziy Osiyo tarixida muhim rol o'ynagan Zarafshon daryosi qirg'oqlari bu hududdan o'tadi.`,
+    images: ["⛏️","🏭","🏜️"],
+    details: [
+      {icon:"👥", label:"Aholi", value:"~1.1 mln", unit:"nafar"},
+      {icon:"📐", label:"Maydon", value:"110 800", unit:"km²"},
+      {icon:"🏙️", label:"Markaz", value:"Navoiy", unit:""},
+      {icon:"🌡️", label:"Iqlim", value:"Qurg'oq cho'l", unit:""},
+      {icon:"📍", label:"Joylashuv", value:"Markaziy", unit:""},
+      {icon:"💰", label:"Boylik", value:"Oltin, uranium", unit:""},
+    ]
+  },
+  samarkand: {
+    name: "Samarqand viloyati",
+    center: "Samarqand",
+    area: "16 400 km²",
+    population: "4 000 000+",
+    location: "Markaziy O'zbekiston",
+    emoji: "🌟",
+    color: "#1565a8",
+    coords: "39°39′ SH, 66°58′ KD",
+    desc: `Samarqand viloyati — O'zbekistonning ikkinchi eng katta shahri va tarixi eng qadimiy shaharlaridan biri bo'lgan Samarqand shahri markazida joylashgan.
+
+    <h4>🌟 Registon maydoni</h4>
+    Registon maydoni — Samarqandning ramzi va jahonning eng go'zal arxitektura ansambllaridan biri. Uch madrasa: Ulug'bek, Sherdor va Tillakori madrasalari bu maydonni bezab turibdi. UNESCO ro'yxatida.
+
+    <h4>👑 Amir Temur poytaxti</h4>
+    Samarqand XIV-XV asrlarda Amir Temur imperiyasining poytaxti bo'lgan. Shahrisabzda Amir Temur maqbarasi joylashgan. Gur-Emir maqbarasi — ulug' sohibqiron va uning nasllarining dafn joyi.
+
+    <h4>🔭 Ulug'bek rasadxonasi</h4>
+    XV asrda qurilgan Ulug'bek rasadxonasi o'rta asrlar astronomiyasining durdonasi. Mirzo Ulug'bek yulduzlar jadvali bu yerda tuzilgan.`,
+    images: ["🌟","🕌","🏛️"],
+    details: [
+      {icon:"👥", label:"Aholi", value:"~4 mln", unit:"nafar"},
+      {icon:"📐", label:"Maydon", value:"16 400", unit:"km²"},
+      {icon:"🏙️", label:"Markaz", value:"Samarqand", unit:""},
+      {icon:"🌡️", label:"Iqlim", value:"Kontinental", unit:""},
+      {icon:"📍", label:"Joylashuv", value:"Markaziy", unit:""},
+      {icon:"🏆", label:"UNESCO", value:"Jahon merosi", unit:""},
+    ]
+  },
+  kashkadarya: {
+    name: "Qashqadaryo viloyati",
+    center: "Qarshi",
+    area: "28 400 km²",
+    population: "3 500 000+",
+    location: "Janubiy O'zbekiston",
+    emoji: "🌿",
+    color: "#2c7a4b",
+    coords: "38°52′ SH, 65°47′ KD",
+    desc: `Qashqadaryo viloyati — janubiy O'zbekistonda joylashgan bo'lib, qishloq xo'jaligi va tabiiy resurslar jihatidan boy viloyatlardan biridir.
+
+    <h4>🌾 Qishloq xo'jaligi</h4>
+    Viloyat paxta, g'alla, meva-sabzavot yetishtirish bo'yicha respublikada yetakchi o'rinlardan birini egallaydi. Qashqadaryo daryosi viloyatning asosiy suv manbai.
+
+    <h4>⛽ Tabiiy gaz</h4>
+    Muborak gaz-kimyo majmuasi O'zbekistondagi eng katta sanoat korxonalaridan biri bo'lib, Qashqadaryo viloyatida joylashgan. Viloyat tabiiy gaz zaxiralari jihatidan boy hisoblanadi.
+
+    <h4>🏛️ Shahrisabz</h4>
+    Shahrisabz shahri — Amir Temurning tug'ilgan joyi. Bu shahar ham UNESCO Jahon merosi ro'yxatiga kiritilgan. Oq Saroy saroyining qoldiqlari, Dorut-tilovat va Dorussaodat yodgorliklari bu yerda joylashgan.`,
+    images: ["🌿","⛽","🏛️"],
+    details: [
+      {icon:"👥", label:"Aholi", value:"~3.5 mln", unit:"nafar"},
+      {icon:"📐", label:"Maydon", value:"28 400", unit:"km²"},
+      {icon:"🏙️", label:"Markaz", value:"Qarshi", unit:""},
+      {icon:"🌡️", label:"Iqlim", value:"Quruq kontinental", unit:""},
+      {icon:"📍", label:"Joylashuv", value:"Janubiy", unit:""},
+      {icon:"⛽", label:"Resurs", value:"Gaz, neft", unit:""},
+    ]
+  },
+  surkhandarya: {
+    name: "Surxondaryo viloyati",
+    center: "Termiz",
+    area: "20 800 km²",
+    population: "2 800 000+",
+    location: "Janubiy O'zbekiston",
+    emoji: "☀️",
+    color: "#c0392b",
+    coords: "37°14′ SH, 67°15′ KD",
+    desc: `Surxondaryo viloyati — O'zbekistonning eng janubiy va eng issiq viloyati. Afg'oniston va Tojikiston bilan chegaradosh.
+
+    <h4>☀️ Iqlim</h4>
+    Surxondaryo O'zbekistondagi eng issiq viloyat bo'lib, yoz oylarida harorat +45°C ga yetishi mumkin. Amudaryo daryosining yuqori oqimi bo'lmish Surxon daryosi bu hududda oqadi.
+
+    <h4>🏛️ Termiz — qadimiy shahar</h4>
+    Termiz mil. avv. III asrdan ma'lum bo'lgan qadimiy shahar. Budda monastirlari va Kushon davri yodgorliklari bu yerda saqlangan. Fayoztepa va Qoratertpa arxeologik yodgorliklari viloyatning qadimiy tarixidan dalolat beradi.
+
+    <h4>🍇 Hosildorlik</h4>
+    Viloyat issiq iqlimi tufayli uzum, o'rik, shaftoli, anor kabi janubiy meva-sabzavotlar yetishtirish uchun qulay. O'zbekistonning "meva yuragi" deb ataladi.`,
+    images: ["☀️","🏛️","🍇"],
+    details: [
+      {icon:"👥", label:"Aholi", value:"~2.8 mln", unit:"nafar"},
+      {icon:"📐", label:"Maydon", value:"20 800", unit:"km²"},
+      {icon:"🏙️", label:"Markaz", value:"Termiz", unit:""},
+      {icon:"🌡️", label:"Iqlim", value:"Subtropik", unit:""},
+      {icon:"📍", label:"Joylashuv", value:"Janubiy (chegaraviy)", unit:""},
+      {icon:"🌡️", label:"Max harorat", value:"+47°C", unit:""},
+    ]
+  },
+  jizzakh: {
+    name: "Jizzax viloyati",
+    center: "Jizzax",
+    area: "20 500 km²",
+    population: "1 500 000+",
+    location: "Markaziy O'zbekiston",
+    emoji: "🦅",
+    color: "#6c3483",
+    coords: "40°07′ SH, 67°50′ KD",
+    desc: `Jizzax viloyati — O'zbekistoning markaziy qismida joylashgan bo'lib, Forish va Zomin tog'-o'rmon hududlarini o'z ichiga oladi.
+
+    <h4>🌊 Aydar-Arnasoy ko'llari</h4>
+    Aydar-Arnasoy ko'llar tizimi O'rta Osiyo baliqchilik va qushchilik uchun muhim ekosistemalardan biridir. Bu sun'iy ko'llar tizimi 1960-70 yillarda yuzaga kelgan.
+
+    <h4>🏔️ Zomin</h4>
+    Zomin tumanidagi Zaamin milliy bog'i tog' iqlimi, noyob o'simlik va hayvonot dunyosi bilan mashhur. Dam olish va ekoturizm uchun juda qulay joy.
+
+    <h4>🌾 Qishloq xo'jaligi</h4>
+    Jizzax viloyati qishloq xo'jaligi, ayniqsa, g'alla va paxta yetishtirishda respublikada muhim o'rin egallaydi.`,
+    images: ["🦅","🌊","🏔️"],
+    details: [
+      {icon:"👥", label:"Aholi", value:"~1.5 mln", unit:"nafar"},
+      {icon:"📐", label:"Maydon", value:"20 500", unit:"km²"},
+      {icon:"🏙️", label:"Markaz", value:"Jizzax", unit:""},
+      {icon:"🌡️", label:"Iqlim", value:"Kontinental", unit:""},
+      {icon:"📍", label:"Joylashuv", value:"Markaziy", unit:""},
+      {icon:"🌊", label:"Ko'l", value:"Aydar-Arnasoy", unit:""},
+    ]
+  },
+  syrdarya: {
+    name: "Sirdaryo viloyati",
+    center: "Guliston",
+    area: "5 100 km²",
+    population: "900 000+",
+    location: "Shimoliy-Sharqiy O'zbekiston",
+    emoji: "🌊",
+    color: "#1565a8",
+    coords: "40°29′ SH, 68°47′ KD",
+    desc: `Sirdaryo viloyati — O'zbekistoning eng kichik viloyatlaridan biri bo'lsa-da, aholi zichligi yuqori va iqtisodiy jihatdan rivojlangan hudud.
+
+    <h4>🌊 Sirdaryo daryosi</h4>
+    Qadimgi Yaksart daryosi sifatida ma'lum bo'lgan Sirdaryo viloyatning asosiy suv resursi va nom beruvchi daryo hisoblanadi. Daryo Orol dengiziga quyiladi.
+
+    <h4>🏭 Sanoat</h4>
+    Yangiyer va Shirin shaharlarida kimyo sanoati korxonalari faoliyat yuritadi. Viloyat o'g'it ishlab chiqarish bo'yicha muhim markaz.
+
+    <h4>🌾 Dehqonchilik</h4>
+    Sirdaryo daryosi havzasida paxta, g'alla va sabzavotlar yetishtiriladi. Viloyat qishloq xo'jaligi jihatidan intensiv rivojlanmoqda.`,
+    images: ["🌊","🏭","🌾"],
+    details: [
+      {icon:"👥", label:"Aholi", value:"~900 ming", unit:"nafar"},
+      {icon:"📐", label:"Maydon", value:"5 100", unit:"km²"},
+      {icon:"🏙️", label:"Markaz", value:"Guliston", unit:""},
+      {icon:"🌡️", label:"Iqlim", value:"Kontinental", unit:""},
+      {icon:"📍", label:"Joylashuv", value:"Shimoliy-Sharqiy", unit:""},
+      {icon:"🌊", label:"Daryo", value:"Sirdaryo", unit:""},
+    ]
+  },
+  "tashkent-region": {
+    name: "Toshkent viloyati",
+    center: "Nurafshon",
+    area: "15 300 km²",
+    population: "2 900 000+",
+    location: "Shimoliy-Sharqiy O'zbekiston",
+    emoji: "🏔️",
+    color: "#1565a8",
+    coords: "41°30′ SH, 69°30′ KD",
+    desc: `Toshkent viloyati — O'zbekiston poytaxti Toshkent shahrini o'rab turuvchi viloyat. 2020 yildan markazi Nurafshon (avvalgi Angren) shahri.
+
+    <h4>🏔️ Chimyon va Charvak</h4>
+    Toshkent viloyati tog' va tekislik iqlimini birlashtiradi. Chimyon tog' kurort hududi, Charvak suv ombori dam olish va sport uchun mashhur joy. Ugom-Chotqol milliy bog'i viloyatda joylashgan.
+
+    <h4>⚡ Energetika</h4>
+    Charvak GES O'zbekistonning eng katta gidroelektrostansiyalaridan biri. Angren ko'mir konlari viloyatning iqtisodiy asosi.
+
+    <h4>🏭 Sanoat</h4>
+    Olmaliq shahridagi mis-molibden kombinati respublikaning yirik sanoat korxonalaridan biri. Chirchiq kimyo zavodi ham viloyatda joylashgan.`,
+    images: ["🏔️","⚡","🏭"],
+    details: [
+      {icon:"👥", label:"Aholi", value:"~2.9 mln", unit:"nafar"},
+      {icon:"📐", label:"Maydon", value:"15 300", unit:"km²"},
+      {icon:"🏙️", label:"Markaz", value:"Nurafshon", unit:""},
+      {icon:"🌡️", label:"Iqlim", value:"Kontinental, tog'li", unit:""},
+      {icon:"📍", label:"Joylashuv", value:"Shimoliy-Sharqiy", unit:""},
+      {icon:"⚡", label:"GES", value:"Charvak", unit:""},
+    ]
+  },
+  "tashkent-city": {
+    name: "Toshkent shahri",
+    center: "Poytaxt",
+    area: "335 km²",
+    population: "2 900 000+",
+    location: "Shimoliy-Sharqiy O'zbekiston",
+    emoji: "🏙️",
+    color: "#c8a832",
+    coords: "41°18′ SH, 69°16′ KD",
+    desc: `Toshkent — O'zbekiston Respublikasining poytaxti va Markaziy Osiyoning eng katta shahri. 2000 yildan ortiq tarixga ega bo'lgan bu shahar zamonaviy metro tizimi bilan mashhur.
+
+    <h4>🚇 Metro</h4>
+    Toshkent metro tizimi 1977 yilda ochilgan va Markaziy Osiyadagi birinchi metro hisoblanadi. 29 ta bekat va 3 liniyadan iborat. Har bir bekat noyob arxitekturasi bilan ajralib turadi.
+
+    <h4>🏛️ Amir Temur xiyoboni</h4>
+    Shahar markazidagi Amir Temur xiyoboni, Davlat tarix muzeyi, Alisher Navoiy nomidagi Opera va balet teatri Toshkentning muhim yodgorliklaridan. Xazrati Imom ansambli diniy markaz sifatida mashhur.
+
+    <h4>🎓 Ta'lim markazi</h4>
+    O'zbekiston Milliy universiteti, ko'plab institut va universitetlar Toshkentda joylashgan. Shahar ilm-fan va madaniyat markazi sifatida yetakchi o'rinda turadi.`,
+    images: ["🏙️","🚇","🏛️"],
+    details: [
+      {icon:"👥", label:"Aholi", value:"~2.9 mln", unit:"nafar"},
+      {icon:"📐", label:"Maydon", value:"335", unit:"km²"},
+      {icon:"🏙️", label:"Maqom", value:"Respublika shahri", unit:""},
+      {icon:"🌡️", label:"Iqlim", value:"Kontinental", unit:""},
+      {icon:"📍", label:"Joylashuv", value:"Shimoliy-Sharqiy", unit:""},
+      {icon:"🚇", label:"Metro", value:"1977 yildan", unit:""},
+    ]
+  },
+  fergana: {
+    name: "Farg'ona viloyati",
+    center: "Farg'ona",
+    area: "6 800 km²",
+    population: "3 900 000+",
+    location: "Sharqiy O'zbekiston",
+    emoji: "🌺",
+    color: "#c0392b",
+    coords: "40°23′ SH, 71°47′ KD",
+    desc: `Farg'ona viloyati — Farg'ona vodiysida joylashgan bo'lib, O'zbekistondagi eng sersuv va eng hosildor hududlardan biridir.
+
+    <h4>🌺 Farg'ona vodiysi</h4>
+    Farg'ona vodiysi uch davlat — O'zbekiston, Qirg'iziston va Tojikiston chegarasida joylashgan. Toshkentdan keyin O'zbekistonning eng zich aholi yashaydi.
+
+    <h4>🛢️ Neft sanoati</h4>
+    O'zbekistonda neft sanoatiga asos solingan joy — Farg'ona. O'zbekistondagi birinchi neft qudug'i 1880 yilda Farg'onada qazilgan. Farg'ona neft-kimyo kombinati hozir ham faoliyat yuritmoqda.
+
+    <h4>🌿 Ipakchilik</h4>
+    Farg'ona vodiysi qadimdan ipakchilik markazi sifatida mashhur. Margilon shahridagi ipak to'qimachilik kombinati dunyoga mashhur. "Buyuk ipak yo'li" Farg'ona vodiysi orqali o'tgan.`,
+    images: ["🌺","🛢️","🌿"],
+    details: [
+      {icon:"👥", label:"Aholi", value:"~3.9 mln", unit:"nafar"},
+      {icon:"📐", label:"Maydon", value:"6 800", unit:"km²"},
+      {icon:"🏙️", label:"Markaz", value:"Farg'ona", unit:""},
+      {icon:"🌡️", label:"Iqlim", value:"Iliq kontinental", unit:""},
+      {icon:"📍", label:"Joylashuv", value:"Sharqiy", unit:""},
+      {icon:"🌿", label:"Maxsulot", value:"Ipak, neft", unit:""},
+    ]
+  },
+  andijan: {
+    name: "Andijon viloyati",
+    center: "Andijon",
+    area: "4 200 km²",
+    population: "3 400 000+",
+    location: "Sharqiy O'zbekiston",
+    emoji: "🍑",
+    color: "#e67e22",
+    coords: "40°46′ SH, 72°21′ KD",
+    desc: `Andijon viloyati — O'zbekistoning sharqiy chekkasida, Farg'ona vodiysida joylashgan. Aholi zichligi jihatidan respublikaning eng gavjum viloyati.
+
+    <h4>🚗 Avtomobil sanoati</h4>
+    Andijon viloyatida joylashgan GM Uzbekistan (UzAuto Motors) zavodi O'rta Osiyoning eng yirik avtomobil ishlab chiqarish korxonasi. Malibu, Tracker, Equinox va boshqa modellar bu yerda ishlab chiqariladi.
+
+    <h4>🍑 Mevalar vodiysi</h4>
+    Farg'ona vodiysining bir qismi sifatida Andijon viloyati o'rik, shaftoli, olma va uzum yetishtirish uchun mashhur. Bu hududdagi o'rik navlari jahon miqyosida e'tirof etilgan.
+
+    <h4>📚 Bobur vatani</h4>
+    Buyuk Boburning vatani Andijon shahri. Zahiriddin Muhammad Bobur — Hindistonda Boburiylar sulolasiga asos solgan shoir va davlat arbobi.`,
+    images: ["🍑","🚗","📚"],
+    details: [
+      {icon:"👥", label:"Aholi", value:"~3.4 mln", unit:"nafar"},
+      {icon:"📐", label:"Maydon", value:"4 200", unit:"km²"},
+      {icon:"🏙️", label:"Markaz", value:"Andijon", unit:""},
+      {icon:"🌡️", label:"Iqlim", value:"Iliq, yumshoq", unit:""},
+      {icon:"📍", label:"Joylashuv", value:"Eng sharqiy", unit:""},
+      {icon:"🚗", label:"Sanoat", value:"Avtomobil", unit:""},
+    ]
+  },
+  namangan: {
+    name: "Namangan viloyati",
+    center: "Namangan",
+    area: "7 900 km²",
+    population: "3 000 000+",
+    location: "Shimoliy-Sharqiy O'zbekiston",
+    emoji: "🍈",
+    color: "#27ae60",
+    coords: "41°00′ SH, 71°40′ KD",
+    desc: `Namangan viloyati — Farg'ona vodiysining shimoliy qismida joylashgan. Namangan shahri O'zbekistonning Toshkent va Samarqanddan keyin uchinchi yirik shahri.
+
+    <h4>🍈 Qovun yuragi</h4>
+    Namangan viloyati qovun yetishtirish bilan mashhur. "Mirzacho'l qovuni" mahsulotlari butun O'zbekistonda va chet ellarda ham tanilgan.
+
+    <h4>🧵 To'qimachilik</h4>
+    Namangan qadimdan ipak va paxta to'qimachilik markazi sifatida tanilgan. "Atlas" va "Adras" matolarini yaratish san'ati avloddan-avlodga o'tib kelmoqda.
+
+    <h4>🕌 Diniy markaz</h4>
+    Namangan "Toshkentdan keyin ikkinchi madaniy poytaxt" hisoblanadi. Ko'plab qadimiy masjid va madrasalar shaharda saqlanib qolgan. Mulla Qirg'iz masjidi va Ota-Vali-Xon-To'ra madrasasi mashhur yodgorliklar.`,
+    images: ["🍈","🧵","🕌"],
+    details: [
+      {icon:"👥", label:"Aholi", value:"~3 mln", unit:"nafar"},
+      {icon:"📐", label:"Maydon", value:"7 900", unit:"km²"},
+      {icon:"🏙️", label:"Markaz", value:"Namangan", unit:""},
+      {icon:"🌡️", label:"Iqlim", value:"Iliq kontinental", unit:""},
+      {icon:"📍", label:"Joylashuv", value:"Shimoliy Farg'ona", unit:""},
+      {icon:"🧵", label:"Hunarmandchilik", value:"To'qimachilik", unit:""},
+    ]
+  }
+};
+
+let currentView = 'map';
+let prevView = 'map';
+let currentRegion = null;
+
+function switchTab(tab) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  event.target.classList.add('active');
+  document.getElementById('view-map').style.display = tab === 'map' ? 'block' : 'none';
+  document.getElementById('view-list').style.display = tab === 'list' ? 'block' : 'none';
+  document.getElementById('view-detail').style.display = 'none';
+  currentView = tab;
+  if(tab === 'list') renderCards(Object.keys(REGIONS));
+}
+
+function renderCards(keys) {
+  const grid = document.getElementById('cards-grid');
+  grid.innerHTML = '';
+  keys.forEach(key => {
+    const r = REGIONS[key];
+    if(!r) return;
+    const card = document.createElement('div');
+    card.className = 'region-card';
+    card.onclick = () => openDetail(key);
+    card.innerHTML = `
+      <div class="card-img">
+        <div class="card-img-fallback" style="background: linear-gradient(135deg, ${r.color}22, ${r.color}44);">
+          <span style="font-size:64px;">${r.emoji}</span>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="card-tag">${r.location}</div>
+        <div class="card-name">${r.name}</div>
+        <div class="card-center">📍 ${r.center}</div>
+        <div class="card-stats">
+          <div class="card-stat"><div class="s-label">👥 Aholi</div><div class="s-val">${r.population}</div></div>
+          <div class="card-stat"><div class="s-label">📐 Maydon</div><div class="s-val">${r.area}</div></div>
+        </div>
+      </div>`;
+    grid.appendChild(card);
+  });
+}
+
+function filterCards() {
+  const q = document.getElementById('search-input').value.toLowerCase();
+  const keys = Object.keys(REGIONS).filter(k => {
+    const r = REGIONS[k];
+    return r.name.toLowerCase().includes(q) || r.center.toLowerCase().includes(q) || r.location.toLowerCase().includes(q);
+  });
+  renderCards(keys);
+}
+
+function selectRegion(key) {
+  const r = REGIONS[key];
+  if(!r) return;
+  document.querySelectorAll('.region-path').forEach(p => p.classList.remove('selected'));
+  const el = document.getElementById('map-' + key);
+  if(el) el.classList.add('selected');
+  const panel = document.getElementById('map-info-panel');
+  document.getElementById('mi-name').textContent = r.name;
+  document.getElementById('mi-pop').textContent = r.population;
+  document.getElementById('mi-area').textContent = r.area;
+  document.getElementById('mi-center').textContent = r.center;
+  document.getElementById('mi-loc').textContent = r.location;
+  document.getElementById('mi-detail-btn').onclick = () => openDetail(key);
+  panel.classList.add('visible');
+  currentRegion = key;
+}
+
+function openDetail(key) {
+  const r = REGIONS[key];
+  if(!r) return;
+  prevView = currentView;
+  document.getElementById('view-map').style.display = 'none';
+  document.getElementById('view-list').style.display = 'none';
+  document.getElementById('view-detail').style.display = 'block';
+
+  document.getElementById('d-name').textContent = r.name;
+  document.getElementById('d-center').textContent = '🏙️ Markaz: ' + r.center;
+  document.getElementById('d-loc').textContent = '📍 ' + r.location;
+  document.getElementById('d-banner').innerHTML = `<div style="width:100%;height:100%;background:linear-gradient(135deg,${r.color}33,${r.color}88);display:flex;align-items:center;justify-content:center;font-size:100px;">${r.emoji}</div>`;
+
+  const sg = document.getElementById('d-stats');
+  sg.innerHTML = (r.details || []).map(d => `
+    <div class="detail-stat-card">
+      <div class="ds-icon">${d.icon}</div>
+      <div class="ds-label">${d.label}</div>
+      <div class="ds-value">${d.value}<span class="ds-unit">${d.unit}</span></div>
+    </div>`).join('');
+
+  document.getElementById('d-desc').innerHTML = r.desc;
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function goBack() {
+  document.getElementById('view-detail').style.display = 'none';
+  if(prevView === 'list') {
+    document.getElementById('view-list').style.display = 'block';
+    document.getElementById('view-map').style.display = 'none';
+    document.querySelectorAll('.tab-btn')[1].classList.add('active');
+    document.querySelectorAll('.tab-btn')[0].classList.remove('active');
+  } else {
+    document.getElementById('view-map').style.display = 'block';
+    document.getElementById('view-list').style.display = 'none';
+    document.querySelectorAll('.tab-btn')[0].classList.add('active');
+    document.querySelectorAll('.tab-btn')[1].classList.remove('active');
+  }
+  currentView = prevView;
+}
+
+function showTooltip(e, name) {
+  const t = document.getElementById('tooltip');
+  t.textContent = name;
+  t.style.display = 'block';
+  t.style.left = (e.clientX + 14) + 'px';
+  t.style.top = (e.clientY - 8) + 'px';
+}
+
+function hideTooltip() {
+  document.getElementById('tooltip').style.display = 'none';
+}
+
+document.getElementById('uzb-map').addEventListener('mousemove', e => {
+  const t = document.getElementById('tooltip');
+  if(t.style.display === 'block') {
+    t.style.left = (e.clientX + 14) + 'px';
+    t.style.top = (e.clientY - 8) + 'px';
+  }
+});
+
+renderCards(Object.keys(REGIONS));
+</script>
+</body>
+</html>
